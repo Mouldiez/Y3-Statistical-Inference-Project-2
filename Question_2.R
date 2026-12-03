@@ -59,3 +59,40 @@ uniroot(f= endpointsnormal, interval = c(MLE,1.1))
 #end point = 0.8587554
 
 #interval using normal approx = [0.2016466, 0.8587554]
+
+
+
+
+
+#d
+install.packages("VGAMextra")
+#newtons method to calculate end points
+#initial guess will be 0.2 and 1.1 respectively 
+
+#x = theta
+func <- function(x)
+{
+  logrellikelihood(x) + 1.92
+}
+funcderiv <- function(x)
+{
+  10/x -18.860336210
+}
+newtonRaphson.basic(f = func, fprime = funcderiv, a =  0.2, b = MLE, nmax = 1000)
+#end point = 0.2657163
+newtonRaphson.basic(f = func, fprime = funcderiv, a = MLE, b = 1.1, nmax = 1000)
+#end point = 0.9298693
+
+#interval [0.2657163,0.9298693]
+
+
+
+
+
+
+#e
+#p value usint test statistic (handwritten)
+#test statistic = 0.7246 
+pchisq(q = 0.7246 , df = 1, lower.tail = FALSE)
+
+# p value = 0.3946392, in handwritten notes, i calculated p value = 0.3946
