@@ -2,29 +2,31 @@
 #plot log likelihood function against sensible lambda.
 loglikelihood <- function(x)
 {  #x is used in place of lambda
-
+  
   274*log(1-exp(-x)) -200*log(x)
 }
 
 
-#haven't found MLE yet so im going to guess the range of suitable lambda is between 0 and 5
-#these are my suitable lambda to be plotted agaisnt log-likelihood
-lambdaXAxis <- seq(from=0.1, to=5,by=0.01) # cant start from zero as lambda is greater than 0
+#to preface, when i originally completed this, i hadn't calculated the mle so i guessed the suitable lambda range as 0.1 to 5.
+#Now im amending it, so my MLE will be slightly different to my handwritten notes.
+
+
+lambdaXAxis <- seq(from=0.4, to=0.85,by=0.01) # cant start from zero as lambda is greater than 0
 
 plot(lambdaXAxis,loglikelihood(lambdaXAxis), type = "l", xlab= "suitable lambda",ylab="loglikehood")
 legend("topright",
-"plot 
-log-likehood 
+       "plot 
+log-likehood
 against lambda")
 
 #determine MLE
 #optimise my loglikelihood fucntion to get the max. This will give me my MLE
-optimise(loglikelihood, interval = c(0.1, 5), maximum = TRUE)
+optimise(loglikelihood, interval = c(0.4, 0.85), maximum = TRUE)
 
-#max = 0.5997251 so this is my MLE
+
 
 #save as a variable to potentially be used later.
-MLE = 0.5997251
+MLE = 0.5997336
 
 
 
@@ -36,7 +38,7 @@ logrellikelihood <-function(x)
   #x = lambda
   274*log((1-exp(-x))/(1-exp(-MLE))) -200*log(x/MLE)
 }
-lambdaXAxis <- seq(from=0.1, to=5,by=0.01)
+lambdaXAxis <- seq(from=0.4, to=0.85,by=0.01)
 plot(lambdaXAxis,logrellikelihood(lambdaXAxis), type = "l", xlab= "suitable lambda",ylab="log relative likehood")
 legend("topright",
        "plot 
@@ -45,8 +47,8 @@ likehood
 against lambda")
 
 #just checking my function works
-logrellikelihood(MLE) 
-optimise(logrellikelihood, interval = c(0.1,5), maximum = TRUE)
+logrellikelihood(MLE) # returns 0 at the max point
+
 
 
 #10% and 50% intervals and their respective end points
@@ -54,13 +56,9 @@ optimise(logrellikelihood, interval = c(0.1,5), maximum = TRUE)
 log(0.1)
 log(0.5)
 
-lambdaXAxis <- seq(from=0.1, to=2,by=0.01) #now that i've confirmed my MLE, i'm changing my range of lambda as it doesnt need to be as large.
+lambdaXAxis <- seq(from=0.4, to=0.85,by=0.01) 
 plot(lambdaXAxis,logrellikelihood(lambdaXAxis), type = "l", xlab= "suitable lambda",ylab="log relative likehood")
-legend("topright",
-       "plot 
-log- relative
-likehood 
-against lambda")
+legend("topright", c("10% LI","50% LI"), pch =c(19,19), col = c("pink","purple"))
 abline(h = log(0.1), col = "pink")
 abline(h = log(0.5), col = "purple")
 
@@ -103,10 +101,10 @@ uniroot(f = endpoints50, interval = c(MLE, 2))
 
 
 #test statistic 
- d = 2*(150*log(150/150.42)+30*log(30/33.92)+16*log(16/10.2)+4*log(4/3.46)) # equals  7.359366
-  
-  
+d = 2*(150*log(150/150.42)+30*log(30/33.92)+16*log(16/10.2)+4*log(4/3.46)) # equals  7.359366
+
+
 #find p value
-  pchisq(q = d , df = 3, lower.tail = FALSE)
+pchisq(q = d , df = 3, lower.tail = FALSE)
 
 
