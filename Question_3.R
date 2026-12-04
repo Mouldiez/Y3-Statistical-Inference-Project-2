@@ -40,6 +40,7 @@ expectedfreq= nrow(df)/5
 table(df$Brand) # these are the observed frequencies of beer
 
 D = 2*(63*log(63/40)+30*log(30/40)+23*log(23/40)+48*log(48/40)+36*log(36/40))
+#D = 24.43643
 
 #pvalue
 pchisq(q = D , df = 4, lower.tail = FALSE)
@@ -54,6 +55,7 @@ pchisq(q = D , df = 4, lower.tail = FALSE)
 malesexpected = 40*log(40/34.02)+17*log(17/16.2)+16*log(16/12.42)+18*log(18/25.92)+17*log(17/19.44)
 femalesexpected = 23*log(23/28.98)+13*log(13/13.8)+ 7*log(7/10.58)+30*log(30/22.08)+19*log(19/16.56)
 D = 2*(malesexpected+femalesexpected)
-
+#D = 10.65906
 #p value
 pchisq(q = D , df = 4, lower.tail = FALSE)
+#P value = 0.0306751

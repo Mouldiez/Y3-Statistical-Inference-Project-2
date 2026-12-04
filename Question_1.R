@@ -24,8 +24,6 @@ against lambda")
 optimise(loglikelihood, interval = c(0.4, 0.85), maximum = TRUE)
 
 
-
-#save as a variable to potentially be used later.
 MLE = 0.5997336
 
 
@@ -47,7 +45,7 @@ likehood
 against lambda")
 
 #just checking my function works
-logrellikelihood(MLE) # returns 0 at the max point
+logrellikelihood(MLE) # returns 0 at the max point. 
 
 
 
